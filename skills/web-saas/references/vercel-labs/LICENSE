@@ -1,0 +1,5 @@
+MIT License
+
+Source: https://github.com/vercel-labs/agent-skills
+Upstream repository declares "MIT" license in README.md (## License) and in individual skill frontmatter (`license: MIT`) and package.json files.
+No standalone LICENSE file was present in the upstream repository root at the time of bundling.
