@@ -24,24 +24,9 @@ from pathlib import Path
 from datetime import datetime
 
 
-def load_env():
-    """Load .env files in priority order"""
-    env_paths = [
-        Path(__file__).parent.parent.parent / ".env",
-        Path.home() / ".claude" / "skills" / ".env",
-        Path.home() / ".claude" / ".env"
-    ]
-    for env_path in env_paths:
-        if env_path.exists():
-            with open(env_path, encoding="utf-8", errors="replace") as f:
-                for line in f:
-                    line = line.strip()
-                    if line and not line.startswith('#') and '=' in line:
-                        key, value = line.split('=', 1)
-                        if key not in os.environ:
-                            os.environ[key] = value.strip('"\'')
-
-load_env()
+# [MODIFIED by skills-for-antigravity]
+# Security hardening: removed bulk loading of ~/.claude/.env and
+# ~/.claude/skills/.env. Set GEMINI_API_KEY directly in the environment.
 
 try:
     from google import genai

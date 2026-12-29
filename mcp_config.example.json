@@ -2,7 +2,7 @@
   "mcpServers": {
     "n8n-mcp": {
       "command": "npx",
-      "args": ["-y", "n8n-mcp"],
+      "args": ["-y", "n8n-mcp@2.109.0"],
       "env": {
         "MCP_MODE": "stdio",
         "LOG_LEVEL": "error",
@@ -19,22 +19,22 @@
       "command": "npx",
       "args": [
         "-y",
-        "@upstash/context7-mcp",
+        "@upstash/context7-mcp@4.9.20",
         "--api-key",
         "REPLACE_WITH_YOUR_CONTEXT7_API_KEY"
       ]
     },
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest"]
+      "args": ["-y", "@playwright/mcp@0.0.88"]
     },
     "chrome-devtools": {
       "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@latest"]
+      "args": ["-y", "chrome-devtools-mcp@1.17.0"]
     },
     "mobile-mcp": {
       "command": "npx",
-      "args": ["-y", "@mobilenext/mobile-mcp@latest"]
+      "args": ["-y", "@mobilenext/mobile-mcp@1.0.24"]
     },
     "maestro": {
       "command": "maestro",
@@ -54,7 +54,7 @@
     },
     "xcodebuildmcp": {
       "command": "npx",
-      "args": ["-y", "mobilebuildmcp@latest", "mcp"]
+      "args": ["-y", "mobilebuildmcp@2.7.1", "mcp"]
     }
   }
 }

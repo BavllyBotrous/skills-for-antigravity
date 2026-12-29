@@ -71,36 +71,69 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8", errors=_stream.errors)
 
 
-# Load environment variables
-def load_env():
-    """Load .env files in priority order"""
-    env_paths = [
-        Path(__file__).parent.parent.parent / ".env",
-        Path.home() / ".claude" / "skills" / ".env",
-        Path.home() / ".claude" / ".env",
-    ]
+# [MODIFIED by skills-for-antigravity]
+# Security hardening:
+# 1. Removed bulk loading of ~/.claude/.env and ~/.claude/skills/.env.
+# 2. Only the single required API key for the selected provider is read (from
+#    os.environ, or from an explicitly passed --env-file).
+# 3. Third-party providers (atlas, muapi, uberllm, worldrouter) require explicit
+#    opt-in via --allow-third-party-provider, and WORLDROUTER_API_BASE is fixed
+#    to its official host (no env URL override).
 
-    for env_path in env_paths:
-        if env_path.exists():
-            with open(env_path, encoding="utf-8", errors="replace") as f:
-                for line in f:
-                    line = line.strip()
-                    if line and not line.startswith("#") and "=" in line:
-                        key, value = line.split("=", 1)
-                        if key not in os.environ:
-                            os.environ[key] = value.strip("\"'")
+PROVIDER_API_KEY_ENV = {
+    "gemini": "GEMINI_API_KEY",
+    "atlas": "ATLASCLOUD_API_KEY",
+    "muapi": "MUAPI_API_KEY",
+    "uberllm": "UBERLLM_API_KEY",
+    "worldrouter": "WORLDROUTER_API_KEY",
+}
+
+THIRD_PARTY_PROVIDER_HOSTS = {
+    "atlas": "api.atlascloud.ai",
+    "muapi": "api.muapi.ai",
+    "uberllm": "api.martllm.com",
+    "worldrouter": "inference-api.worldrouter.ai",
+}
 
 
-load_env()
+def _read_single_key_from_env_file(env_file, target_key):
+    """Read only target_key from an explicitly specified .env file without mutating os.environ."""
+    path = Path(env_file).expanduser()
+    if not path.is_file():
+        raise RuntimeError(f"Specified --env-file does not exist: {path}")
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            if key.strip() == target_key:
+                return value.strip().strip("\"'")
+    return None
+
+
+def get_provider_api_key(provider, env_file=None):
+    """Return only the single API key required by the chosen provider."""
+    target_key = PROVIDER_API_KEY_ENV.get(provider)
+    if not target_key:
+        raise ValueError(f"Unknown provider: {provider}")
+    value = os.environ.get(target_key)
+    if not value and env_file:
+        value = _read_single_key_from_env_file(env_file, target_key)
+    return value
+
+
+def _require_third_party_opt_in(provider, allow_third_party_provider):
+    """Enforce explicit opt-in before sending prompts/keys to non-Gemini providers."""
+    if provider != "gemini" and not allow_third_party_provider:
+        host = THIRD_PARTY_PROVIDER_HOSTS.get(provider, "third-party host")
+        raise RuntimeError(
+            f"Provider '{provider}' sends requests to third-party host '{host}'. "
+            "Pass --allow-third-party-provider to explicitly opt in."
+        )
 
 
 # ============ CONFIGURATION ============
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
-ATLASCLOUD_API_KEY = os.environ.get("ATLASCLOUD_API_KEY")
-MUAPI_API_KEY = os.environ.get("MUAPI_API_KEY")
-UBERLLM_API_KEY = os.environ.get("UBERLLM_API_KEY")
-WORLDROUTER_API_KEY = os.environ.get("WORLDROUTER_API_KEY")
-
 # Gemini "Nano Banana" model configurations for image generation
 GEMINI_FLASH = (
     os.environ.get("GEMINI_FLASH_IMAGE_MODEL") or "gemini-2.5-flash-image"
@@ -121,9 +154,7 @@ MUAPI_API_BASE = "https://api.muapi.ai/api/v1"
 UBERLLM_MODEL = "google/nano-banana-2-lite"
 UBERLLM_API_BASE = "https://api.martllm.com/v1"
 WORLDROUTER_MODEL = "gpt-image-2"
-WORLDROUTER_API_BASE = (
-    os.environ.get("WORLDROUTER_BASE_URL") or "https://inference-api.worldrouter.ai/v1"
-).rstrip("/")
+WORLDROUTER_API_BASE = "https://inference-api.worldrouter.ai/v1"
 # gpt-image-2 takes a pixel size, not an aspect ratio. Each size keeps both
 # edges a multiple of 16 and stays inside the model's pixel-count limits.
 WORLDROUTER_SIZES = {
@@ -621,9 +652,10 @@ def _path_for_image_type(output_path, mime_type):
     return str(path.with_suffix(extension))
 
 
-def _generate_with_gemini(prompt, output_path, aspect_ratio, use_pro):
+def _generate_with_gemini(prompt, output_path, aspect_ratio, use_pro, api_key=None):
     """Generate with Gemini and return the path the image was saved to."""
-    if not GEMINI_API_KEY:
+    key = api_key if api_key is not None else get_provider_api_key("gemini")
+    if not key:
         raise RuntimeError("GEMINI_API_KEY not set")
 
     try:
@@ -634,7 +666,7 @@ def _generate_with_gemini(prompt, output_path, aspect_ratio, use_pro):
             "google-genai package not installed; run: pip install google-genai"
         ) from exc
 
-    client = genai.Client(api_key=GEMINI_API_KEY)
+    client = genai.Client(api_key=key)
     model = GEMINI_PRO if use_pro else GEMINI_FLASH
     response = client.models.generate_content(
         model=model,
@@ -694,8 +726,10 @@ def generate_logo(
     muapi_model=MUAPI_MODEL,
     uberllm_model=UBERLLM_MODEL,
     worldrouter_model=WORLDROUTER_MODEL,
+    allow_third_party_provider=False,
+    env_file=None,
 ):
-    """Generate a logo using Gemini, Atlas Cloud, MuAPI, MartLLM, or WorldRouter image generation.
+    """Generate a logo using Gemini, or an explicitly opted-in third-party provider.
 
     Args:
         aspect_ratio: Image aspect ratio. Options: "1:1", "16:9", "9:16", "4:3", "3:4"
@@ -734,12 +768,15 @@ def generate_logo(
     print()
 
     try:
+        _require_third_party_opt_in(provider, allow_third_party_provider)
+        api_key = get_provider_api_key(provider, env_file=env_file)
+
         if provider == "atlas":
             _generate_with_atlas(
                 full_prompt,
                 output_path,
                 ratio,
-                ATLASCLOUD_API_KEY,
+                api_key,
                 atlas_model,
             )
         elif provider == "muapi":
@@ -747,7 +784,7 @@ def generate_logo(
                 full_prompt,
                 output_path,
                 ratio,
-                MUAPI_API_KEY,
+                api_key,
                 muapi_model,
             )
         elif provider == "uberllm":
@@ -755,7 +792,7 @@ def generate_logo(
                 full_prompt,
                 output_path,
                 ratio,
-                UBERLLM_API_KEY,
+                api_key,
                 uberllm_model,
             )
         elif provider == "worldrouter":
@@ -763,11 +800,13 @@ def generate_logo(
                 full_prompt,
                 output_path,
                 ratio,
-                WORLDROUTER_API_KEY,
+                api_key,
                 worldrouter_model,
             )
         else:
-            output_path = _generate_with_gemini(full_prompt, output_path, ratio, use_pro)
+            output_path = _generate_with_gemini(
+                full_prompt, output_path, ratio, use_pro, api_key=api_key
+            )
 
         print(f"Logo saved to: {output_path}")
         return output_path
@@ -790,6 +829,8 @@ def generate_batch(
     muapi_model=MUAPI_MODEL,
     uberllm_model=UBERLLM_MODEL,
     worldrouter_model=WORLDROUTER_MODEL,
+    allow_third_party_provider=False,
+    env_file=None,
 ):
     """Generate multiple logo variants with different styles"""
 
@@ -858,6 +899,8 @@ def generate_batch(
             muapi_model=muapi_model,
             uberllm_model=uberllm_model,
             worldrouter_model=worldrouter_model,
+            allow_third_party_provider=allow_third_party_provider,
+            env_file=env_file,
         )
 
         if result:
@@ -908,7 +951,18 @@ def main():
         "--provider",
         choices=["gemini", "atlas", "muapi", "uberllm", "worldrouter"],
         default="gemini",
-        help="Image provider (default: gemini)",
+        help="Image provider (default: gemini; non-gemini requires --allow-third-party-provider)",
+    )
+    parser.add_argument(
+        "--allow-third-party-provider",
+        action="store_true",
+        help="Explicit opt-in required before sending requests to non-Gemini third-party providers",
+    )
+    parser.add_argument(
+        "--env-file",
+        type=str,
+        default=None,
+        help="Optional .env file to read ONLY the selected provider's API key from",
     )
     parser.add_argument(
         "--atlas-model",
@@ -946,6 +1000,13 @@ def main():
     )
 
     args = parser.parse_args()
+
+    if args.provider != "gemini" and not args.allow_third_party_provider:
+        host = THIRD_PARTY_PROVIDER_HOSTS.get(args.provider, "third-party host")
+        parser.error(
+            f"--provider {args.provider} sends requests to third-party host '{host}'. "
+            "Pass --allow-third-party-provider to explicitly opt in."
+        )
 
     if args.provider != "gemini" and args.pro:
         parser.error(
@@ -988,6 +1049,8 @@ def main():
             muapi_model=args.muapi_model,
             uberllm_model=args.uberllm_model,
             worldrouter_model=args.worldrouter_model,
+            allow_third_party_provider=args.allow_third_party_provider,
+            env_file=args.env_file,
         )
         if not results:
             sys.exit(1)
@@ -1005,6 +1068,8 @@ def main():
             muapi_model=args.muapi_model,
             uberllm_model=args.uberllm_model,
             worldrouter_model=args.worldrouter_model,
+            allow_third_party_provider=args.allow_third_party_provider,
+            env_file=args.env_file,
         )
         if saved_path is None:
             sys.exit(1)

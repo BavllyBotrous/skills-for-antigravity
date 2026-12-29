@@ -74,25 +74,9 @@ def load_logo_image(logo_path):
         print(f"Error loading logo: {e}")
         return None
 
-# Load environment variables
-def load_env():
-    """Load environment variables from .env files"""
-    env_paths = [
-        Path(__file__).parent.parent.parent / ".env",
-        Path.home() / ".claude" / "skills" / ".env",
-        Path.home() / ".claude" / ".env"
-    ]
-    for env_path in env_paths:
-        if env_path.exists():
-            with open(env_path, encoding="utf-8", errors="replace") as f:
-                for line in f:
-                    line = line.strip()
-                    if line and not line.startswith("#") and "=" in line:
-                        key, value = line.split("=", 1)
-                        if key not in os.environ:
-                            os.environ[key] = value.strip('"\'')
-
-load_env()
+# [MODIFIED by skills-for-antigravity]
+# Security hardening: removed bulk loading of ~/.claude/.env and
+# ~/.claude/skills/.env. Set GEMINI_API_KEY directly in the environment.
 
 # Model options (read after load_env so .env files can override the ids)
 MODELS = {
