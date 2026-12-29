@@ -1,11 +1,11 @@
 ---
 name: mobile
-description: "Comprehensive mobile engineering router (111 skills): Android/Jetpack Compose, iOS/SwiftUI, Flutter & Dart, Expo/EAS & React Native, App Store preflight review, fastlane release automation, and cloud iOS builds for Windows/Linux."
+description: "Comprehensive mobile engineering router (112 skills): Android/Jetpack Compose, iOS/SwiftUI, iOS Simulator automation (macOS only), Flutter & Dart, Expo/EAS & React Native, App Store preflight review, fastlane release automation, and cloud iOS builds for Windows/Linux."
 ---
 
 # Mobile Engineering Skills Router
 
-Unified mobile development catalog (**111 sub-skills**) spanning native Android, native iOS/SwiftUI, Flutter/Dart, Expo/React Native, App Store preflight checks, `fastlane` release automation, and cloud iOS build workflows.
+Unified mobile development catalog (**112 sub-skills**) spanning native Android, native iOS/SwiftUI, iOS Simulator automation (macOS only), Flutter/Dart, Expo/React Native, App Store preflight checks, `fastlane` release automation, and cloud iOS build workflows.
 
 ## Quick Routing
 
@@ -13,6 +13,7 @@ Unified mobile development catalog (**111 sub-skills**) spanning native Android,
 | :--- | :--- |
 | Native Android, Jetpack Compose, Kotlin, Wear/TV/XR, Play Billing | `references/android/<category>/<skill>/SKILL.md` |
 | Native iOS, SwiftUI review, modern SwiftUI APIs & performance | [swiftui-pro](references/swiftui-pro/SKILL.md) |
+| iOS Simulator build, test, UI drive, accessibility & visual diff (**macOS only**) | [ios-simulator-skill](references/ios-simulator-skill/SKILL.md) |
 | App Store review preflight, privacy manifests, IAP/metadata compliance | [app-store-preflight](references/app-store-preflight/SKILL.md) |
 | Release CI/CD (`fastlane`) or **building iOS apps on Windows/Linux** | [release-and-ios-cloud](references/release-and-ios-cloud/SKILL.md) |
 | Flutter widgets, layout debugging, `go_router`, localization, architecture | `references/flutter/<skill>/SKILL.md` |
@@ -20,7 +21,7 @@ Unified mobile development catalog (**111 sub-skills**) spanning native Android,
 | Expo, Expo Router, EAS Build/Update/Submit/Hosting, native modules | [expo-overview](references/expo/expo-overview/SKILL.md) or `references/expo/<skill>/SKILL.md` |
 | React Native performance, upgrades, brownfield, TV, testing, automation | `references/callstack/<skill>/SKILL.md` |
 
-> **Windows / Linux iOS Note**: Local Xcode compilation and iOS Simulator require macOS. On Windows or Linux, use cloud macOS builders — Expo EAS Build (`eas build --platform ios`), Codemagic, or GitHub Actions `macos-*` runners. See [release-and-ios-cloud](references/release-and-ios-cloud/SKILL.md) and [fastlane](https://github.com/fastlane/fastlane).
+> **Windows / Linux iOS Note**: Local Xcode compilation and iOS Simulator (`ios-simulator-skill`) require **macOS only**. On Windows or Linux, use cloud macOS builders — Expo EAS Build (`eas build --platform ios`), Codemagic, or GitHub Actions `macos-*` runners. See [release-and-ios-cloud](references/release-and-ios-cloud/SKILL.md) and [fastlane](https://github.com/fastlane/fastlane).
 
 ## Android Official Skills (`android/skills` — 46 skills, [Apache-2.0](references/android/LICENSE))
 
@@ -74,6 +75,10 @@ Unified mobile development catalog (**111 sub-skills**) spanning native Android,
 ## iOS & SwiftUI (`twostraws/SwiftUI-Agent-Skill` — 1 skill, [MIT](references/swiftui-pro/LICENSE))
 
 - **[swiftui-pro](references/swiftui-pro/SKILL.md)** — Comprehensively reviews SwiftUI code for best practices on modern API...
+
+## iOS Simulator Automation — macOS Only (`conorluddy/ios-simulator-skill` — 1 skill, [MIT](references/ios-simulator-skill/LICENSE.md))
+
+- **[ios-simulator-skill](references/ios-simulator-skill/SKILL.md)** *(macOS only — requires Xcode & `xcrun simctl`)* — Build, test, drive UI, audit accessibility/localization, and run visual diffs on iOS Simulators with token-efficient scripts (`scripts/`).
 
 ## App Store Preflight (`truongduy2611/app-store-preflight-skills` — 1 skill, [MIT](references/app-store-preflight/LICENSE))
 

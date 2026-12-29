@@ -1,15 +1,15 @@
 ---
 name: engineering-quality
-description: "Software engineering quality, TDD, specs, code review, debugging, fuzzing, static analysis (CodeQL/Semgrep), crypto & smart-contract auditing (26 Addy Osmani + 92 Trail of Bits skills + Superpowers plugin guide)."
+description: "Software engineering quality, TDD, specs, code review, debugging, Docker & Compose, fuzzing, static analysis (CodeQL/Semgrep), crypto & smart-contract auditing (26 Addy Osmani + 92 Trail of Bits + 11 Docker skills + Superpowers plugin guide)."
 ---
 
-# Engineering Quality & Security Skills (`addyosmani/agent-skills` + `trailofbits/skills`)
+# Engineering Quality, Docker & Security Skills (`addyosmani/agent-skills` + `trailofbits/skills` + `docker/skills`)
 
-Unified router combining **Addy Osmani's Agent Skills** (**26** lifecycle playbooks, MIT) and **Trail of Bits Skills** (**92** security, fuzzing, static analysis, and review playbooks across 41 plugins, CC-BY-SA-4.0), plus install instructions for **Superpowers** (`obra/superpowers`, native plugin).
+Unified router combining **Addy Osmani's Agent Skills** (**26** lifecycle playbooks, MIT), **Trail of Bits Skills** (**92** security, fuzzing, static analysis, and review playbooks across 41 plugins, CC-BY-SA-4.0), and **Docker Official Skills** (**11** Dockerfile, Compose, Sandbox, and Agent playbooks, Apache-2.0), plus install instructions for **Superpowers** (`obra/superpowers`, native plugin) — **129 bundled sub-skills**.
 
 ## How to Use
 
-Load the matching `SKILL.md` from `references/addyosmani/<skill>/SKILL.md` or `references/trailofbits/<plugin>/skills/<skill>/SKILL.md`. Start with **Part A** for general engineering discipline, **Part B** for security/fuzzing/static-analysis/deep review, or install **Part C** (`obra/superpowers`) as an Antigravity plugin.
+Load the matching `SKILL.md` from `references/addyosmani/<skill>/SKILL.md`, `references/trailofbits/<plugin>/skills/<skill>/SKILL.md`, or `references/docker/<skill>/SKILL.md`. Start with **Part A** for general engineering discipline, **Part B** for security/fuzzing/static-analysis/deep review, **Part C** for Docker/Compose/Sandboxes, or install **Part D** (`obra/superpowers`) as an Antigravity plugin.
 
 ## Part A — Engineering Workflow (`addyosmani/agent-skills` — 26 skills, MIT)
 
@@ -155,7 +155,21 @@ Load the matching `SKILL.md` from `references/addyosmani/<skill>/SKILL.md` or `r
 - **[gh-cli](references/trailofbits/gh-cli/skills/gh-cli/SKILL.md)** — Authenticated `gh` CLI workflows over raw fetch.
 - **[github-triage](references/trailofbits/github-triage/skills/github-triage/SKILL.md)** — Triage open GitHub issues and PRs.
 
-## Part C — Superpowers Methodology (`obra/superpowers` — Install Separately, NOT Bundled)
+## Part C — Docker, Compose, Sandboxes & Agents (`docker/skills` — 11 skills, Apache-2.0)
+
+- **[docker-project-foundations](references/docker/docker-project-foundations/SKILL.md)** — Initialize and Dockerize projects cleanly.
+- **[docker-build-strategies](references/docker/docker-build-strategies/SKILL.md)** — Multi-stage Dockerfiles, caching, image optimization.
+- **[docker-compose-patterns](references/docker/docker-compose-patterns/SKILL.md)** — Author, modify, and debug Docker Compose stacks.
+- **[docker-destructive-guardrails](references/docker/docker-destructive-guardrails/SKILL.md)** — Confirmation guardrails before destructive Docker commands.
+- **[docker-docs](references/docker/docker-docs/SKILL.md)** — Answer Docker questions from current official docs.
+- **[docker-agent-config](references/docker/docker-agent-config/SKILL.md)** — Author `agent.yaml` configs for Docker Agent.
+- **[docker-agent-run](references/docker/docker-agent-run/SKILL.md)** — Run Docker Agents with safety/approval modes.
+- **[docker-agent-deploy](references/docker/docker-agent-deploy/SKILL.md)** — Expose Docker Agents via MCP, HTTP, A2A, ACP.
+- **[docker-sandboxes-kits](references/docker/docker-sandboxes-kits/SKILL.md)** — Docker Sandboxes (`sbx`) kits and custom templates.
+- **[docker-sandboxes-lifecycle](references/docker/docker-sandboxes-lifecycle/SKILL.md)** — Create, attach, list, stop, and remove sandboxes.
+- **[docker-sandboxes-network-credentials](references/docker/docker-sandboxes-network-credentials/SKILL.md)** — Configure sandbox egress and credential isolation.
+
+## Part D — Superpowers Methodology (`obra/superpowers` — Install Separately, NOT Bundled)
 
 [obra/superpowers](https://github.com/obra/superpowers) (MIT License) is a complete software development methodology by Jesse Vincent / Prime Radiant that ships as a native Antigravity plugin (`using-superpowers` bootstrap). It is **not** copied here; install or update it directly:
 
@@ -169,4 +183,5 @@ agy plugin install https://github.com/obra/superpowers
 
 - **Addy Osmani Agent Skills** (`references/addyosmani/`): MIT License ([LICENSE](references/addyosmani/LICENSE)) — https://github.com/addyosmani/agent-skills
 - **Trail of Bits Skills** (`references/trailofbits/`): CC-BY-SA-4.0 ([LICENSE](references/trailofbits/LICENSE)) — https://github.com/trailofbits/skills (adaptations must be shared under CC-BY-SA-4.0 with attribution).
+- **Docker Skills** (`references/docker/`): Apache-2.0 ([LICENSE](references/docker/LICENSE)) — https://github.com/docker/skills
 - **Superpowers**: Not bundled; MIT License — https://github.com/obra/superpowers

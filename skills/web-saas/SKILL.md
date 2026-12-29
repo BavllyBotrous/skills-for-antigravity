@@ -1,11 +1,11 @@
 ---
 name: web-saas
-description: "Full-stack Web & SaaS engineering router (62 sub-skills): Vercel/React/Next.js performance & UI audits, Supabase & Postgres best practices, Firebase (Auth, Firestore, App Hosting, Data Connect, Security Rules), Cloudflare (Workers, Durable Objects, Agents SDK, Turnstile, Next.js on CF), Stripe & Metronome billing, Egypt Payments (Paymob & FawryPay), plus external link to Better Auth."
+description: "Full-stack Web & SaaS engineering router (68 sub-skills): Vercel/React/Next.js performance & UI audits, Supabase & Postgres best practices, Firebase (Auth, Firestore, App Hosting, Data Connect, Security Rules), Cloudflare (Workers, Durable Objects, Agents SDK, Turnstile, Next.js on CF), Stripe & Metronome billing, Egypt Payments (Paymob & FawryPay), browser-use automation (5 skills; x402 excluded), shadcn/ui components, plus external link to Better Auth."
 ---
 
 # Web & SaaS Engineering Skills Router
 
-Unified full-stack Web & SaaS engineering catalog combining **61 official upstream skills** (Vercel Labs, Supabase, Firebase, Cloudflare, Stripe) plus **1 Egypt Payments playbook** (Paymob & FawryPay).
+Unified full-stack Web & SaaS engineering catalog combining **67 official upstream skills** (Vercel Labs, Supabase, Firebase, Cloudflare, Stripe, Browser Use, shadcn/ui) plus **1 Egypt Payments playbook** (Paymob & FawryPay) — **68 bundled sub-skills**.
 
 ## How to Use
 
@@ -16,6 +16,8 @@ Load the matching playbook from `references/<provider>/<skill>/SKILL.md` based o
 - **Cloudflare (Workers, Durable Objects, Agents SDK, Wrangler/`cf`, Turnstile, Email, Next.js/Frameworks on CF)** -> Part D (`references/cloudflare/`). For general Cloudflare deployment workflows, also see **[cloudflare-deploy](../openai-skills/references/curated/cloudflare-deploy/SKILL.md)**.
 - **Global Payments, Subscriptions, Connect & Usage Billing (Stripe & Metronome)** -> Part E (`references/stripe/`).
 - **Egypt Local Payments (Paymob Intention API / HMAC-SHA512 & FawryPay Express/Server APIs / SHA-256)** -> Part F (`references/egypt-payments/`).
+- **Browser Automation & Web QA (`browser-use`)** -> Part G (`references/browser-use/`). **NEVER use the user's real Chrome profile or logged-in sessions without asking first.**
+- **shadcn/ui Components & Design Systems** -> Part H (`references/shadcn/`).
 - **Authentication (Better Auth)** -> See External Reference (not bundled due to missing upstream license).
 
 ---
@@ -119,6 +121,30 @@ License & attribution: [references/stripe/LICENSE](references/stripe/LICENSE).
 ## Part F — Egypt Local Payments (`egypt-payments` — 1 skill, Official-Docs Verified)
 
 - **[egypt-payments](references/egypt-payments/SKILL.md)** — Integrate **Paymob** (Intention API, Unified Checkout, Pixel, Mobile Wallets, Kiosk, BNPL, HMAC-SHA512 callbacks) and **FawryPay** (Express Checkout, Server-Side Charge API, 3DS Card, myFawry, PayAtFawry reference numbers, SHA-256 signatures, Server Notification V2 & Get Payment Status V2).
+
+---
+
+## Part G — Browser Automation & Web QA (`browser-use/browser-use` — 5 skills, MIT)
+
+License & attribution: [references/browser-use/LICENSE](references/browser-use/LICENSE). *(Skills only; `x402` excluded.)*
+
+> **Mandatory Privacy & Billing Guardrails (`browser-use`)**
+> 1. **Never use the user's real Chrome profile or logged-in sessions without asking first.** Always default to an isolated browser session.
+> 2. **`cloud` and `remote-browser` are optional paid external services** — use them **only** if the user explicitly asks.
+
+- **[browser-use](references/browser-use/browser-use/SKILL.md)** — Direct browser control via CDP for automation, scraping, testing, screenshots, and web interaction.
+- **[open-source](references/browser-use/open-source/SKILL.md)** — Open-source `browser-use` Python library for local autonomous browser agents.
+- **[qa](references/browser-use/qa/SKILL.md)** — QA-test a website or web app and return a 1–5 evidence-backed quality score (`references/browser-use-v2.md`, `references/methodology.md`).
+- **[cloud](references/browser-use/cloud/SKILL.md)** *(optional: paid external service, use only if explicitly asked)* — Browser Use Cloud hosted API/SDK (V4) stealth cloud browsers and hosted agent runs.
+- **[remote-browser](references/browser-use/remote-browser/SKILL.md)** *(optional: paid external service, use only if explicitly asked)* — Control an isolated Browser Use Cloud browser from a sandboxed machine via CLI.
+
+---
+
+## Part H — shadcn/ui Components (`shadcn-ui/ui` — 1 skill, MIT)
+
+License & attribution: [references/shadcn/LICENSE.md](references/shadcn/LICENSE.md).
+
+- **[shadcn](references/shadcn/shadcn/SKILL.md)** — Manage shadcn/ui components and projects: CLI, registries, styling, composition, forms, icons, Base vs. Radix rules, MCP, and design-system workflows (`rules/`, `cli.md`, `customization.md`, `design-system.md`, `mcp.md`, `registry.md`).
 
 ---
 

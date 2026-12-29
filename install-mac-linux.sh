@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 1-Click macOS & Linux Installer for the 18 Global Antigravity Agent Skills Bundle.
+# 1-Click macOS & Linux Installer for the 19 Global Antigravity Agent Skills Bundle.
 # Default installation target:
 #   - ~/.gemini/config/skills/           (Official Antigravity global discovery directory)
 # Optional flags:

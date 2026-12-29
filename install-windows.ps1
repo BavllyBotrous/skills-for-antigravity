@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  1-Click Windows Installer for the 18 Global Antigravity Agent Skills Bundle.
+  1-Click Windows Installer for the 19 Global Antigravity Agent Skills Bundle.
 .DESCRIPTION
   Copies all packaged skills into:
     - $env:USERPROFILE\.gemini\config\skills\           (Default: official Antigravity global discovery directory)

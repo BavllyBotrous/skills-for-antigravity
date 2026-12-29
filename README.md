@@ -1,12 +1,12 @@
-# Antigravity Global Skills Master Bundle (17 Specialist Router Skills + Project Skills Council = 18 Skills)
-# حزمة المهارات العالمية الشاملة لـ Antigravity (17 مهارة متخصصة + مجلس المهارات الاستشاري = 18 مهارة)
+# Antigravity Global Skills Master Bundle (18 Specialist Router Skills + Project Skills Council = 19 Skills)
+# حزمة المهارات العالمية الشاملة لـ Antigravity (18 مهارة متخصصة + مجلس المهارات الاستشاري = 19 مهارة)
 
 ---
 
 ## 🇬🇧 English Quick-Start Guide
 
-### What's Inside This Bundle (18 Global Skills)?
-All **17 specialist domain/repository router skills** + the **18th global orchestrator (`project-skills-council`)**, cleaned of `.git` history and heavy binaries, with upstream `LICENSE` & `NOTICE` files preserved, validated under Antigravity's 24 KB `SKILL.md` limit, hardened with pinned MCP package versions and a GitHub Actions security scan (`.github/workflows/security-scan.yml` running Gitleaks & pinned SkillSpector), and ready for use on **Windows / macOS / Linux**:
+### What's Inside This Bundle (19 Global Skills)?
+All **18 specialist domain/repository router skills** + the **19th global orchestrator (`project-skills-council`)**, cleaned of `.git` history and heavy binaries, with upstream `LICENSE` & `NOTICE` files preserved, validated under Antigravity's 24 KB `SKILL.md` limit, hardened with pinned MCP package versions and a GitHub Actions security scan (`.github/workflows/security-scan.yml` running Gitleaks & pinned SkillSpector), and ready for use on **Windows / macOS / Linux**:
 
 1. **`agent-reach`** — `Panniantong/Agent-Reach` (Reddit, YouTube transcripts, X/Twitter, LinkedIn, GitHub, Xiaohongshu, Bilibili read-only extraction)
 2. **`ui-ux-pro-max`** — `nextlevelbuilder/ui-ux-pro-max-skill` (Searchable offline Python engine + CSV databases: 80 UI styles, 194 palettes, 74 font pairings, 141 UX/WCAG rules, RTL support, 23 stacks + 6 sub-skills)
@@ -20,12 +20,13 @@ All **17 specialist domain/repository router skills** + the **18th global orches
 10. **`mempalace`** — `MemPalace/mempalace` (Persistent long-term agent memory palace, `mempalace-recall`, shared-brain coordination + native Antigravity MCP & hooks)
 11. **`agency-agents`** — `msitarzewski/agency-agents` (272 specialist AI agency personas across 19 divisions: Engineering, Design, QA Reality Checker, Security, Strategy, Marketing, XR)
 12. **`threejs-skills`** — `CloudAI-X/threejs-skills` (18 source-verified Three.js, React Three Fiber, GLSL Shaders, PBR Materials, Post-Processing, glTF Asset Pipeline & WebXR skills)
-13. **`mobile`** — **111 sub-skills** covering Android (`android/skills`, 46), Flutter (`flutter/skills`, 10), Dart (`dart-lang/skills`, 15), Expo (`expo/skills`, 25), React Native (`callstackincubator/agent-skills`, 12), SwiftUI (`twostraws/SwiftUI-Agent-Skill`, 1), App Store Preflight (`truongduy2611/app-store-preflight-skills`, 1), plus Fastlane release automation & Windows cloud iOS build guide (`Expo EAS`, Codemagic, GitHub Actions macOS runners)
-14. **`web-saas`** — **62 sub-skills** covering React/Next.js/Vercel (`vercel-labs/agent-skills`, 8; `deploy-to-vercel` deduplicated to `openai-skills`), Supabase (`supabase/agent-skills`, 2), Firebase (`firebase/agent-skills`, 15), Cloudflare (`cloudflare/skills`, 25), Stripe (`stripe/ai`, 11), plus an official-docs **Egypt Payments (`Paymob` & `FawryPay`)** sub-skill (`better-auth/skills` linked externally due to missing upstream license)
-15. **`video`** — **38 sub-skills** covering HyperFrames (`heygen-com/hyperframes`, 10), Agents Video Editing Skills (`iamaanahmad/agents-video-editing-skills`, 26, incl. MIT Remotion/FFmpeg/Motion Canvas/Manim), **Egyptian Arabic Voiceover** (`edge-tts` with `ar-EG-SalmaNeural` & `ar-EG-ShakirNeural` + unofficial disclaimer & Azure/OpenAI/ElevenLabs fallbacks), and **Arabic RTL Synced Captions** (`remotion-dev/skills` linked externally due to missing upstream license)
-16. **`engineering-quality`** — **118 sub-skills** covering Addy Osmani's engineering workflow (`addyosmani/agent-skills`, 26) and Trail of Bits security/static-analysis/fuzzing suite (`trailofbits/skills`, 92; CC-BY-SA-4.0), plus external plugin documentation for `obra/superpowers` (`agy plugin install https://github.com/obra/superpowers`)
-17. **`security`** — **7 sub-skills** covering OWASP Secure Agent Playbook (`OWASP/secure-agent-playbook`, CC-BY-4.0), Sentry `security-review` & `skill-scanner` (`getsentry/skills`, Apache-2.0), OWASP Top 10/ASVS 5.0 (`agamm/claude-code-owasp`, MIT), OWASP MASVS/MASWE mobile audits (`Sammug/masvs-skill`, Apache-2.0), official-docs scanner workflows (`gitleaks`, `osv-scanner`, `trivy`, `semgrep`, `OWASP ZAP`, `MobSF`), and Auth/Supabase RLS/Firebase Rules/Paymob & FawryPay webhook signature & Prompt Injection/MCP guardrails (cross-routing without duplication to existing Trail of Bits, OpenAI, Android, and Firebase security skills)
-18. **`project-skills-council`** — Proactive global orchestrator that evaluates and activates the right skills above at the start of every new project and enforces the untrusted-content & no-unverified-install-commands policy!
+13. **`mobile`** — **112 sub-skills** covering Android (`android/skills`, 46), Flutter (`flutter/skills`, 10), Dart (`dart-lang/skills`, 15), Expo (`expo/skills`, 25), React Native (`callstackincubator/agent-skills`, 12), SwiftUI (`twostraws/SwiftUI-Agent-Skill`, 1), iOS Simulator (`conorluddy/ios-simulator-skill`, 1, **macOS only**), App Store Preflight (`truongduy2611/app-store-preflight-skills`, 1), plus Fastlane release automation & Windows cloud iOS build guide (`Expo EAS`, Codemagic, GitHub Actions macOS runners)
+14. **`web-saas`** — **68 sub-skills** covering React/Next.js/Vercel (`vercel-labs/agent-skills`, 8; `deploy-to-vercel` deduplicated to `openai-skills`), Supabase (`supabase/agent-skills`, 2), Firebase (`firebase/agent-skills`, 15), Cloudflare (`cloudflare/skills`, 25), Stripe (`stripe/ai`, 11), Browser Use (`browser-use/browser-use`, 5 — `x402` excluded; real Chrome profile guardrail; `cloud`/`remote-browser` optional paid), shadcn/ui (`shadcn-ui/ui`, 1), plus an official-docs **Egypt Payments (`Paymob` & `FawryPay`)** sub-skill (`better-auth/skills` linked externally due to missing upstream license)
+15. **`video`** — **41 sub-skills** covering HyperFrames (`heygen-com/hyperframes`, 10), Agents Video Editing Skills (`iamaanahmad/agents-video-editing-skills`, 26, incl. MIT Remotion/FFmpeg/Motion Canvas/Manim), Conversational Video Editing (`browser-use/video-use`, 2 — needs `ELEVENLABS_API_KEY`, paid external service, explicit upload approval required), Single-Command FFmpeg CLI (`kajisho5/ffmpeg-skill`, 1 — pinned `npx -y ffmpeg-skill@5.6.0`), **Egyptian Arabic Voiceover** (`edge-tts` with `ar-EG-SalmaNeural` & `ar-EG-ShakirNeural` + unofficial disclaimer & Azure/OpenAI/ElevenLabs fallbacks), and **Arabic RTL Synced Captions** (`remotion-dev/skills` [no license] and `calesthio/OpenMontage` [AGPL-3.0] linked externally)
+16. **`engineering-quality`** — **129 sub-skills** covering Addy Osmani's engineering workflow (`addyosmani/agent-skills`, 26), Trail of Bits security/static-analysis/fuzzing suite (`trailofbits/skills`, 92; CC-BY-SA-4.0), and Docker Official Skills (`docker/skills`, 11; Apache-2.0), plus external plugin documentation for `obra/superpowers` (`agy plugin install https://github.com/obra/superpowers`)
+17. **`security`** — **8 sub-skills** covering OWASP Secure Agent Playbook (`OWASP/secure-agent-playbook`, CC-BY-4.0), Sentry `security-review` & `skill-scanner` (`getsentry/skills`, Apache-2.0), OWASP Top 10/ASVS 5.0 (`agamm/claude-code-owasp`, MIT), OWASP MASVS/MASWE mobile audits (`Sammug/masvs-skill`, Apache-2.0), Trail of Bits `insecure-defaults` (`trailofbits/skills`, CC-BY-SA-4.0), official-docs scanner workflows (`gitleaks`, `osv-scanner`, `trivy`, `semgrep`, `OWASP ZAP`, `MobSF`), and Auth/Supabase RLS/Firebase Rules/Paymob & FawryPay webhook signature & Prompt Injection/MCP guardrails (cross-routing without duplication; `jthack/ffuf_claude_skill` linked externally — authorized targets only)
+18. **`design-assets`** — **3 sub-skills** covering favicons/PWA icons/Open Graph images (`alonw0/web-asset-generator`, MIT), zero-dependency animated HTML slide decks & PPTX conversion (`zarazhangrui/frontend-slides`, MIT), and UI animation choreography/springs/gestures/curve fitting (`mblode/agent-skills` `ui-animation`, MIT)
+19. **`project-skills-council`** — Proactive global orchestrator that evaluates and activates the right skills above at the start of every new project and enforces the untrusted-content, privacy, upload-approval, and authorized-testing policies!
 
 ---
 
@@ -39,7 +40,7 @@ All **17 specialist domain/repository router skills** + the **18th global orches
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -EnableAlwaysOnRule
    ```
-   - Installs all **18 skills** into `%USERPROFILE%\.gemini\config\skills\` (backing up existing skill folders first) and adds an always-on council & security policy to `%USERPROFILE%\.gemini\config\GEMINI.md` (omit `-EnableAlwaysOnRule` for on-demand discovery only).
+   - Installs all **19 skills** into `%USERPROFILE%\.gemini\config\skills\` (backing up existing skill folders first) and adds an always-on council & security policy to `%USERPROFILE%\.gemini\config\GEMINI.md` (omit `-EnableAlwaysOnRule` for on-demand discovery only).
    - Optional legacy mirror (`%USERPROFILE%\.gemini\antigravity\skills\`): add `-IncludeLegacy`.
    - Optional project-level copy (`<project>\.agents\skills\`): add `-WorkspacePath "C:\path\to\your\project"`.
 
@@ -47,7 +48,7 @@ All **17 specialist domain/repository router skills** + the **18th global orches
 ```bash
 ./install-mac-linux.sh --enable-rule
 ```
-- Installs all **18 skills** into `~/.gemini/config/skills/` (backing up existing skill folders first).
+- Installs all **19 skills** into `~/.gemini/config/skills/` (backing up existing skill folders first).
 - Optional legacy mirror (`~/.gemini/antigravity/skills/`): add `--include-legacy`.
 - Optional project-level copy (`<project>/.agents/skills/`): add `--workspace /path/to/your/project`.
 
@@ -78,21 +79,22 @@ Most skills work **100% offline immediately** with zero external servers (`ui-ux
 
 ## 🇪🇬 دليل التشغيل السريع باللغة العربية (Arabic Quick-Start)
 
-### ماذا تحتوي هذه الحزمة (18 مهارة عالمية)؟
-تضم الحزمة **17 مهارة متخصصة (Router Skills)** تغطي التصميم والتسويق والأتمتة وتطبيقات الموبايل والويب والـ SaaS والفيديو العربي وجودة البرمجيات والأمن السيبراني، بالإضافة إلى المهارة رقم 18 **`project-skills-council` (مجلس المهارات الاستشاري)**، منظّفة من `.git` والملفات الثقيلة ومع ملفات `LICENSE` و `NOTICE` الأصلية، ومحصّنة بتثبيت إصدارات حزم MCP وفحص أمان تلقائي عبر GitHub Actions (`.github/workflows/security-scan.yml`):
+### ماذا تحتوي هذه الحزمة (19 مهارة عالمية)؟
+تضم الحزمة **18 مهارة متخصصة (Router Skills)** تغطي التصميم وأصول الويب والعروض التقديمية والتسويق والأتمتة وتطبيقات الموبايل والويب والـ SaaS والفيديو العربي وجودة البرمجيات و Docker والأمن السيبراني، بالإضافة إلى المهارة رقم 19 **`project-skills-council` (مجلس المهارات الاستشاري)**، منظّفة من `.git` والملفات الثقيلة ومع ملفات `LICENSE` و `NOTICE` الأصلية، ومحصّنة بتثبيت إصدارات حزم MCP وفحص أمان تلقائي عبر GitHub Actions (`.github/workflows/security-scan.yml`):
 
 - **المهارات الـ 12 الأساسية**: `agent-reach`، `ui-ux-pro-max`، `impeccable`، `marketing-skills`، `n8n-skills`، `n8n-mcp`، `anthropic-skills`، `openai-skills`، `openclaw-skills`، `mempalace`، `agency-agents`، `threejs-skills`.
-- **المهارات الـ 5 الجديدة**:
-  - **`mobile`** (111 مهارة فرعية): Android و Flutter و Dart و Expo و React Native و SwiftUI وفحص App Store، مع دليل النشر بـ `fastlane` وخيارات بناء iOS السحابية لمستخدمي Windows.
-  - **`web-saas`** (62 مهارة فرعية): Vercel/React و Supabase و Firebase و Cloudflare و Stripe، مع مهارة مدفوعات مصر (**Paymob** و **FawryPay**) من وثائقهما الرسمية.
-  - **`video`** (38 مهارة فرعية): HyperFrames و Agents Video Editing Skills + دليل التعليق الصوتي (`edge-tts` بأصوات `ar-EG-SalmaNeural` و `ar-EG-ShakirNeural` مع التنبيه أنه غير رسمي والبدائل) + دليل الترجمة العربية RTL المتزامنة.
-  - **`engineering-quality`** (118 مهارة فرعية): Addy Osmani و Trail of Bits (CC-BY-SA-4.0) + توثيق تثبيت `obra/superpowers` عبر `agy plugin install https://github.com/obra/superpowers`.
-  - **`security`** (7 مهارات فرعية): `OWASP/secure-agent-playbook` (CC-BY-4.0) و Sentry (`security-review` و `skill-scanner`) و `claude-code-owasp` و `masvs-skill` + أدلة فحص (`gitleaks`, `osv-scanner`, `trivy`, `semgrep`, `OWASP ZAP`, `MobSF`) + قواعد المصادقة و Supabase RLS و Firebase Rules وتواقيع Paymob/FawryPay وأمن Prompt Injection و MCP (مع توجيه مباشر دون تكرار للمهارات الأمنية القائمة).
-- **المنسّق العام**: **`project-skills-council`** يفعّل المهارات المناسبة من الـ 17 تلقائياً ويفرض قاعدة الأمان: *عدم تشغيل أوامر التثبيت من داخل ملفات المهارات أبداً، والتعامل مع محتوى الويب والسوشيال والمستودعات كبيانات وليس تعليمات*.
+- **المهارات الـ 6 المتخصصة المضافة**:
+  - **`mobile`** (112 مهارة فرعية): Android و Flutter و Dart و Expo و React Native و SwiftUI و `ios-simulator-skill` (لنظام macOS فقط) وفحص App Store، مع دليل النشر بـ `fastlane` وخيارات بناء iOS السحابية لمستخدمي Windows.
+  - **`web-saas`** (68 مهارة فرعية): Vercel/React و `shadcn/ui` و `browser-use` (بدون `x402` وبحماية ملف Chrome الشخصي) و Supabase و Firebase و Cloudflare و Stripe، مع مهارة مدفوعات مصر (**Paymob** و **FawryPay**) من وثائقهما الرسمية.
+  - **`video`** (41 مهارة فرعية): HyperFrames و Agents Video Editing Skills و `video-use` (بموافقة صريحة قبل رفع أي ملف لـ ElevenLabs) و `ffmpeg-skill@5.6.0` + دليل التعليق الصوتي (`edge-tts` بأصوات `ar-EG-SalmaNeural` و `ar-EG-ShakirNeural` مع التنبيه أنه غير رسمي والبدائل) + دليل الترجمة العربية RTL المتزامنة (وروابط خارجية لـ `remotion-dev/skills` و `OpenMontage`).
+  - **`engineering-quality`** (129 مهارة فرعية): Addy Osmani و Trail of Bits (CC-BY-SA-4.0) و Docker Official Skills (Apache-2.0) + توثيق تثبيت `obra/superpowers` عبر `agy plugin install https://github.com/obra/superpowers`.
+  - **`security`** (8 مهارات فرعية): `OWASP/secure-agent-playbook` (CC-BY-4.0) و Sentry (`security-review` و `skill-scanner`) و `claude-code-owasp` و `masvs-skill` و Trail of Bits `insecure-defaults` + أدلة فحص (`gitleaks`, `osv-scanner`, `trivy`, `semgrep`, `OWASP ZAP`, `MobSF`) + قواعد المصادقة و Supabase RLS و Firebase Rules وتواقيع Paymob/FawryPay وأمن Prompt Injection و MCP (مع رابط خارجي لـ `ffuf` للتطبيقات المصرح باختبارها فقط).
+  - **`design-assets`** (3 مهارات فرعية): `web-asset-generator` (أيقونات Favicon و PWA و Open Graph) و `frontend-slides` (عروض تقديمية HTML تفاعلية وتحويل PPTX) و `ui-animation` (حركات واجهات المستخدم والفيزياء والمنحنيات).
+- **المنسّق العام**: **`project-skills-council`** يفعّل المهارات المناسبة من الـ 18 تلقائياً ويفرض قواعد الأمان والخصوصية: *عدم تشغيل أوامر التثبيت من داخل ملفات المهارات أبداً، عدم استخدام ملف Chrome الشخصي بدون إذن، عدم رفع ملفات فيديو/صوت لخدمات مدفوعة بدون موافقة، والتعامل مع محتوى الويب والسوشيال والمستودعات كبيانات وليس تعليمات*.
 
 ### خطوات التثبيت الآمن بضغطة واحدة
 
-> **حماية تلقائية**: يثبّت السكربت المهارات الـ 18 افتراضياً في `~/.gemini/config/skills/` فقط، ويأخذ **نسخة احتياطية تلقائية** لأي مجلد مهارة موجود مسبقاً داخل `skills-backups/<timestamp>/` قبل استبداله. المسار القديم `~/.gemini/antigravity/skills/` اختياري.
+> **حماية تلقائية**: يثبّت السكربت المهارات الـ 19 افتراضياً في `~/.gemini/config/skills/` فقط، ويأخذ **نسخة احتياطية تلقائية** لأي مجلد مهارة موجود مسبقاً داخل `skills-backups/<timestamp>/` قبل استبداله. المسار القديم `~/.gemini/antigravity/skills/` اختياري.
 
 #### ١. على نظام ويندوز (Windows PowerShell)
 ```powershell
@@ -109,6 +111,6 @@ powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -EnableAlwaysOnRu
 - لإضافة النسخ داخل مشروع معين: أضف `--workspace /path/to/project`.
 
 ### كيفية الاستخدام وإعدادات MCP
-- افتح محادثة جديدة في **Google Antigravity** واكتب `/project-skills-council` أو أي مهارة مباشرة مثل `/security` أو `/mobile` أو `/web-saas` أو `/video` أو `/engineering-quality`.
+- افتح محادثة جديدة في **Google Antigravity** واكتب `/project-skills-council` أو أي مهارة مباشرة مثل `/design-assets` أو `/security` أو `/mobile` أو `/web-saas` أو `/video` أو `/engineering-quality`.
 - جميع حزم `npx` في `mcp_config.example.json` مثبّتة بإصدارات محددة (بدون `@latest`)؛ انسخ ما تحتاجه فقط إلى `~/.gemini/config/mcp_config.json` واستبدل قيم `REPLACE_WITH_...`.
-- راجع ملف `ALL_SKILLS_MASTER.md` للفهرس الكامل لجميع المهارات الـ 18 والتراخيص والروابط الأصلية.
+- راجع ملف `ALL_SKILLS_MASTER.md` للفهرس الكامل لجميع المهارات الـ 19 والتراخيص والروابط الأصلية و Commit SHAs.
