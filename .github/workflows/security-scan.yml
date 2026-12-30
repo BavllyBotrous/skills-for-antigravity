@@ -49,48 +49,92 @@ jobs:
           python -m pip install "skillspector==2.14.0"
           skillspector --version
 
-      - name: Scan changed skill files (PR) or top-level router SKILL.md files (push/manual)
+      - name: Scan changed skill files (PR and push to main) or router SKILL.md files (manual dispatch)
         run: |
           mkdir -p skillspector-reports
+          : > skillspector-reports/manifest.tsv
+          FILES=""
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            CHANGED=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'skills/' || true)
-            if [ -z "$CHANGED" ]; then
-              echo "No files changed under skills/."
-              exit 0
+            FILES=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'skills/' || true)
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            BEFORE="${{ github.event.before }}"
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              FILES=$(git diff --name-only --diff-filter=AM "${BEFORE}..${{ github.sha }}" -- 'skills/' || true)
+            elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+              FILES=$(git diff --name-only --diff-filter=AM "HEAD~1..HEAD" -- 'skills/' || true)
+            else
+              FILES=$(find skills -maxdepth 2 -name 'SKILL.md' | sort)
             fi
-            echo "$CHANGED" | while IFS= read -r f; do
-              [ -f "$f" ] || continue
-              SAFE=$(echo "$f" | tr '/.' '__')
-              echo "Scanning changed file: $f"
-              skillspector scan "$f" --no-llm --format json --output "skillspector-reports/${SAFE}.json" || true
-            done
           else
-            for f in skills/*/SKILL.md; do
-              [ -f "$f" ] || continue
-              NAME=$(basename "$(dirname "$f")")
-              echo "Scanning router skill: $f"
-              skillspector scan "$f" --no-llm --format json --output "skillspector-reports/${NAME}.json" || true
-            done
+            FILES=$(find skills -maxdepth 2 -name 'SKILL.md' | sort)
           fi
 
-      - name: Summarize findings and fail on CRITICAL
+          if [ -z "$FILES" ]; then
+            echo "No files changed under skills/."
+            exit 0
+          fi
+
+          printf '%s\n' "$FILES" | while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            SAFE=$(printf '%s' "$f" | sha256sum | cut -c1-16)
+            OUT="skillspector-reports/${SAFE}.json"
+            echo "Scanning: $f"
+            skillspector scan "$f" --no-llm --format json --output "$OUT" || true
+            printf '%s\t%s\n' "$OUT" "$f" >> skillspector-reports/manifest.tsv
+          done
+
+      - name: Summarize findings and fail on unexempted CRITICAL
         run: |
           python3 - <<'PY'
-          import json, pathlib, sys
-          reports = sorted(pathlib.Path("skillspector-reports").glob("*.json"))
-          crit = 0
-          for p in reports:
-              if p.stat().st_size < 10:
+          import hashlib, json, pathlib, sys
+
+          exc_path = pathlib.Path(".github/skillspector-exceptions.json")
+          exceptions = json.loads(exc_path.read_text(encoding="utf-8")) if exc_path.exists() else []
+          manifest = pathlib.Path("skillspector-reports/manifest.tsv")
+          if not manifest.exists() or not manifest.read_text(encoding="utf-8").strip():
+              print("No scanned files in manifest.")
+              sys.exit(0)
+
+          unexempted_crit = 0
+          for line in manifest.read_text(encoding="utf-8").splitlines():
+              report_str, rel_file = line.split("\t", 1)
+              p = pathlib.Path(report_str)
+              if not p.exists() or p.stat().st_size < 10:
+                  print(f"{rel_file:60s} NO_REPORT")
                   continue
               d = json.loads(p.read_text(encoding="utf-8"))
               ra = d.get("risk_assessment") or {}
               issues = d.get("issues") or []
-              c = sum(1 for i in issues if (i.get("severity") or "").upper() == "CRITICAL")
+              file_sha = hashlib.sha256(pathlib.Path(rel_file).read_bytes()).hexdigest()
+
+              c_total = 0
+              c_exempt = 0
               h = sum(1 for i in issues if (i.get("severity") or "").upper() == "HIGH")
               ac = (d.get("analysis_completeness") or {}).get("status")
-              print(f"{p.stem:48s} score={ra.get('score', 0):3} C={c:2d} H={h:3d} completeness={ac}")
-              crit += c
-          if crit > 0:
-              print(f"::error::SkillSpector found {crit} CRITICAL issue(s). Review reports before merging.")
+
+              for issue in issues:
+                  if (issue.get("severity") or "").upper() != "CRITICAL":
+                      continue
+                  c_total += 1
+                  rule_id = issue.get("id")
+                  fp = issue.get("match_fingerprint")
+                  matched = any(
+                      e.get("file") == rel_file
+                      and e.get("rule_id") == rule_id
+                      and e.get("match_fingerprint") == fp
+                      and e.get("sha256") == file_sha
+                      for e in exceptions
+                  )
+                  if matched:
+                      c_exempt += 1
+                      print(f"  [EXEMPTED] {rel_file} rule={rule_id} sha256={file_sha[:12]}...")
+                  else:
+                      unexempted_crit += 1
+                      print(f"  [CRITICAL] {rel_file} rule={rule_id} fp={fp} sha256={file_sha[:12]}...")
+
+              print(f"{rel_file:60s} score={ra.get('score', 0):3} C={c_total:2d} (exempt={c_exempt}) H={h:3d} completeness={ac}")
+
+          if unexempted_crit > 0:
+              print(f"::error::SkillSpector found {unexempted_crit} unexempted CRITICAL issue(s). Review reports before merging.")
               sys.exit(1)
           PY

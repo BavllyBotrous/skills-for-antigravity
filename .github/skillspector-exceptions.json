@@ -1,0 +1,9 @@
+[
+  {
+    "file": "skills/video/references/video-use/helpers/transcribe.py",
+    "rule_id": "TT3",
+    "match_fingerprint": "9b69a6fa7471ac94973b89adf6b8dc8922cce4f64a777ae7be023ba6444b5a1b",
+    "sha256": "5b61a5f92db9baf6e7f7f3ee88d0afaed8485e5f7b537a38e90f87ce8c76e58a",
+    "reason": "Documented ElevenLabs Scribe audio transcription upload (requests.post to https://api.elevenlabs.io/v1/speech-to-text with xi-api-key). Guarded by explicit user upload-approval rule in skills/video/SKILL.md and skills/project-skills-council/SKILL.md. Any modification to this file invalidates the sha256 pin and fails CI."
+  }
+]
