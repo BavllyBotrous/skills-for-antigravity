@@ -32,6 +32,10 @@ License & attribution: [LICENSE](references/web-asset-generator/LICENSE). *(Demo
 
 License & attribution: [LICENSE](references/frontend-slides/LICENSE).
 
+> **Mandatory Deployment Guardrail (`frontend-slides/scripts/deploy.sh`)**
+> - `references/frontend-slides/scripts/deploy.sh` publishes slides to a **public Vercel URL** and **may install the Vercel CLI globally** (`npm install -g vercel`).
+> - **NEVER run `deploy.sh` without the user's explicit approval, and NEVER run it for private or confidential content.**
+
 - **[frontend-slides](references/frontend-slides/SKILL.md)** — Create zero-dependency, animation-rich 16:9 HTML presentations from scratch or by converting PowerPoint (`.ppt`/`.pptx`) files, with `STYLE_PRESETS.md`, `animation-patterns.md`, `viewport-base.css`, 34 `bold-template-pack/` themes, and export/deploy scripts.
 
 ---
